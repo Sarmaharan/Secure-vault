@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero p-5 rounded text-center">
+  <h1>ClassVault</h1>
+  <p>Academic Notes and Assignment Management System</p>
+  <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+  <a href="{% url 'register' %}" class="btn btn-outline-primary ms-2">Register</a>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}<h2>My Marks</h2><table class="table"><thead><tr><th>Assignment</th><th>Marks</th><th>Final Marks</th><th>Status</th></tr></thead><tbody>
+{% for s in submissions %}<tr><td>{{ s.assignment }}</td><td>{{ s.marks|default:'Pending' }}</td><td>{{ s.final_marks|default:'Pending' }}</td><td>{% if s.is_late and s.marks %}Late submission penalty applied.{% else %}-{% endif %}</td></tr>{% endfor %}
+</tbody></table>{% endblock %}

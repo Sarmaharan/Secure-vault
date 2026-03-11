@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Assignments</h2>{% if user.role == 'teacher' %}<a href="{% url 'assignment-create' %}" class="btn btn-primary">Create Assignment</a>{% endif %}</div>
+<table class="table table-striped mt-3"><thead><tr><th>Title</th><th>Subject</th><th>Deadline</th><th>Max</th><th>Penalty%</th><th>Action</th></tr></thead><tbody>
+{% for a in assignments %}<tr><td>{{ a.title }}</td><td>{{ a.subject }}</td><td>{{ a.deadline }}</td><td>{{ a.max_marks }}</td><td>{{ a.late_penalty }}</td><td>{% if user.role == 'student' %}<a class="btn btn-sm btn-success" href="{% url 'assignment-submit' a.id %}">Submit</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Subjects</h2><a href="{% url 'subject-create' %}" class="btn btn-primary">Add Subject</a></div>
+<table class="table table-bordered mt-3"><thead><tr><th>Code</th><th>Name</th><th>Description</th><th>Actions</th></tr></thead><tbody>
+{% for subject in subjects %}<tr><td>{{ subject.code }}</td><td>{{ subject.name }}</td><td>{{ subject.description }}</td><td><a class="btn btn-sm btn-warning" href="{% url 'subject-edit' subject.id %}">Edit</a> <a class="btn btn-sm btn-danger" href="{% url 'subject-delete' subject.id %}">Delete</a></td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

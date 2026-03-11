@@ -1,1 +1,45 @@
+# ClassVault – Academic Notes and Assignment Management System
 
+A full-stack Django web application for Admins, Teachers, and Students.
+
+## Features
+- Custom user model with role-based access (`admin`, `teacher`, `student`)
+- Admin: user/subject management and system monitoring dashboard
+- Teacher: upload notes, create assignments, mark attendance, enter marks
+- Student: view/download notes, submit assignments, view marks and attendance
+- Late submission penalty auto-calculation
+- Responsive Bootstrap 5 blue/white academic UI with sidebar and cards
+
+## Stack
+- Backend: Django
+- Database: SQLite
+- Frontend: HTML, CSS, JavaScript, Bootstrap 5
+
+## Setup
+```bash
+cd classvault
+python -m venv .venv
+source .venv/bin/activate  # Linux/Mac
+pip install django
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+## Project structure
+- `classvault/classvault/` project settings and routing
+- `classvault/users/` authentication, roles, dashboards, user management
+- `classvault/subjects/` subject CRUD
+- `classvault/notes/` notes upload/download and management
+- `classvault/assignments/` assignment + submission + marks workflow
+- `classvault/attendance/` attendance marking and viewing
+- `classvault/templates/` all UI templates
+- `classvault/static/` CSS/JS assets
+
+## Default URL map
+- `/` home
+- `/users/login/` login
+- `/users/dashboard/` role-aware dashboard redirect
+- `/users/admin/dashboard/` admin dashboard
+- `/users/teacher/dashboard/` teacher dashboard
+- `/users/student/dashboard/` student dashboard

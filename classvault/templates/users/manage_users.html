@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Manage Users</h2><a href="{% url 'create-user' %}" class="btn btn-primary">Create User</a></div>
+<table class="table table-striped mt-3">
+  <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>
+      <a href="{% url 'edit-user' u.id %}" class="btn btn-sm btn-warning">Edit</a>
+      <a href="{% url 'delete-user' u.id %}" class="btn btn-sm btn-danger">Delete</a>
+    </td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

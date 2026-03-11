@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Student Dashboard</h2>
+<div class="row g-3">
+  <div class="col-md-3"><div class="card stat-card"><h5>Subjects Enrolled</h5><p>{{ subjects_enrolled }}</p></div></div>
+  <div class="col-md-3"><div class="card stat-card"><h5>Pending Assignments</h5><p>{{ pending_assignments }}</p></div></div>
+  <div class="col-md-3"><div class="card stat-card"><h5>Marks Received</h5><p>{{ marks_received }}</p></div></div>
+  <div class="col-md-3"><div class="card stat-card"><h5>Attendance %</h5><p>{{ attendance_percentage }}</p></div></div>
+</div>
+{% endblock %}

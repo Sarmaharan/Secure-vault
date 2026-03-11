@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Teacher Dashboard</h2>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card stat-card"><h5>Total Notes Uploaded</h5><p>{{ total_notes }}</p></div></div>
+  <div class="col-md-4"><div class="card stat-card"><h5>Assignments Created</h5><p>{{ total_assignments }}</p></div></div>
+  <div class="col-md-4"><div class="card stat-card"><h5>Attendance Records</h5><p>{{ attendance_records }}</p></div></div>
+</div>
+{% endblock %}

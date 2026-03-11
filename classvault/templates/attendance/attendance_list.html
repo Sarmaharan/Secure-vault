@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Attendance</h2>{% if user.role == 'teacher' %}<a href="{% url 'mark-attendance' %}" class="btn btn-primary">Mark Attendance</a>{% endif %}</div>
+<table class="table table-bordered mt-3"><thead><tr><th>Student</th><th>Subject</th><th>Date</th><th>Status</th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ r.student }}</td><td>{{ r.subject }}</td><td>{{ r.date }}</td><td>{{ r.status }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

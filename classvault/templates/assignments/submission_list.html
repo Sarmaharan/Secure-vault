@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}<h2>Student Submissions</h2><table class="table"><thead><tr><th>Assignment</th><th>Student</th><th>Submitted</th><th>Late</th><th>Marks</th></tr></thead><tbody>
+{% for s in submissions %}<tr><td>{{ s.assignment }}</td><td>{{ s.student }}</td><td>{{ s.submitted_at }}</td><td>{% if s.is_late %}Yes{% else %}No{% endif %}</td><td><a class="btn btn-sm btn-primary" href="{% url 'enter-marks' s.id %}">Enter Marks</a></td></tr>{% endfor %}
+</tbody></table>{% endblock %}
